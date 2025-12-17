@@ -7,7 +7,6 @@ const app = express();
 app.use(cors());
 app.use(bodyParser.json());
 
-// MySQL connection
 const db = mysql.createConnection({
   host: 'localhost',
   user: 'root',
@@ -20,7 +19,6 @@ db.connect(err => {
   console.log('MySQL Connected');
 });
 
-// GET all equipment
 app.get('/api/equipment', (req, res) => {
   db.query('SELECT * FROM equipment', (err, result) => {
     if (err) return res.status(500).send(err);
@@ -28,7 +26,6 @@ app.get('/api/equipment', (req, res) => {
   });
 });
 
-// ADD equipment
 app.post('/api/equipment', (req, res) => {
   const { name, type, status, last_cleaned } = req.body;
   if (!name || !type || !status || !last_cleaned) {
@@ -42,7 +39,6 @@ app.post('/api/equipment', (req, res) => {
   });
 });
 
-// UPDATE equipment
 app.put('/api/equipment/:id', (req, res) => {
   const { id } = req.params;
   const { name, type, status, last_cleaned } = req.body;
@@ -54,7 +50,6 @@ app.put('/api/equipment/:id', (req, res) => {
   });
 });
 
-// DELETE equipment
 app.delete('/api/equipment/:id', (req, res) => {
   db.query('DELETE FROM equipment WHERE id=?', [req.params.id], err => {
     if (err) return res.status(500).send(err);

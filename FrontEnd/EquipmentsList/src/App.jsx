@@ -53,7 +53,6 @@ function App() {
     <div className="container">
       <h2>Equipment Manager</h2>
 
-      {/* ===== FORM ROW ===== */}
       <div className="form-row">
         <input
           name="name"
@@ -95,7 +94,6 @@ function App() {
         )}
       </div>
 
-      {/* ===== TABLE ===== */}
       <table>
         <thead>
           <tr>
